@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLISK — PS4 Faceplate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BLISK — PS4 Controller Front Plate Theme
+   ============================================================
+   Drop this on a container shaped like the DualShock 4 front
+   plate (or use the .ps4-faceplate wrapper below as a stand-in
+   shape). Swap the clip-path on .ps4-faceplate for your actual
+   plate mask/SVG if you're printing to a real shell or a 3D
+   template.
+   ============================================================ */
+
+:root {
+  --bg-black: #04060c;
+  --bg-navy: #050b1f;
+  --electric-blue: #2ea9ff;
+  --electric-blue-bright: #8fe0ff;
+  --electric-blue-deep: #0b3a8c;
+  --chrome-light: #f4f8fb;
+  --chrome-mid: #b9c4cf;
+  --chrome-dark: #5a6672;
+  --chrome-shadow: #0a0d12;
+  --glow: 0 0 12px var(--electric-blue), 0 0 28px var(--electric-blue-deep);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  padding: 40px 20px;
+}
+
+/* ---------- Base plate ---------- */
+
+.ps4-faceplate {
+  position: relative;
+  width: 640px;
+  max-width: 100%;
+  aspect-ratio: 640 / 220;      /* rough DS4 front-plate proportions */
+  margin: 0 auto;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, var(--bg-navy) 0%, var(--bg-black) 70%);
+  /* Approximate DS4 faceplate silhouette — replace with your real mask */
+  clip-path: path('M40,10 C200,-10 440,-10 600,10 C635,20 640,60 638,110 C636,170 610,205 560,210 C420,220 220,220 80,210 C30,205 4,170 2,110 C0,60 5,20 40,10 Z');
+  border-radius: 24px;
+  box-shadow:
+    inset 0 0 60px rgba(46, 169, 255, 0.25),
+    0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Touchpad / lightbar cutouts — purely decorative placeholders */
+.ps4-faceplate::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 14px;
+  background: linear-gradient(90deg, var(--electric-blue-deep), var(--electric-blue));
+  border-radius: 4px;
+  box-shadow: var(--glow);
+  opacity: 0.85;
+  z-index: 3;
+}
+
+/* ---------- Lightning texture layer ---------- */
+
+.lightning-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    /* jagged bolt streaks, built from thin angled gradients */
+    repeating-linear-gradient(115deg,
+      transparent 0px, transparent 38px,
+      rgba(143, 224, 255, 0.06) 39px, transparent 41px, transparent 90px),
+    repeating-linear-gradient(65deg,
+      transparent 0px, transparent 60px,
+      rgba(46, 169, 255, 0.05) 61px, transparent 63px, transparent 140px),
+    radial-gradient(ellipse at 12% 20%, rgba(143,224,255,0.35), transparent 40%),
+    radial-gradient(ellipse at 85% 15%, rgba(46,169,255,0.30), transparent 45%),
+    radial-gradient(ellipse at 20% 85%, rgba(46,169,255,0.25), transparent 45%),
+    radial-gradient(ellipse at 90% 80%, rgba(143,224,255,0.28), transparent 40%);
+  mix-blend-mode: screen;
+  animation: flicker 3.5s infinite ease-in-out;
+}
+
+/* A few sharper "bolt" accents using clipped slivers */
+.lightning-layer::before,
+.lightning-layer::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(180deg, var(--electric-blue-bright), transparent 80%);
+  filter: drop-shadow(0 0 6px var(--electric-blue));
+  opacity: 0.7;
+}
+
+.lightning-layer::before {
+  top: -10%;
+  left: 5%;
+  width: 3px;
+  height: 60%;
+  clip-path: polygon(50% 0%, 100% 30%, 40% 45%, 90% 55%, 20% 100%, 35% 55%, 0% 60%, 45% 40%);
+  transform: rotate(18deg);
+}
+
+.lightning-layer::after {
+  bottom: -10%;
+  right: 8%;
+  width: 3px;
+  height: 55%;
+  clip-path: polygon(50% 0%, 100% 30%, 40% 45%, 90% 55%, 20% 100%, 35% 55%, 0% 60%, 45% 40%);
+  transform: rotate(-160deg);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  48%      { opacity: 1; }
+  50%      { opacity: 0.6; }
+  52%      { opacity: 1; }
+  76%      { opacity: 0.8; }
+  78%      { opacity: 1; }
+}
+
+/* ---------- BLISK chrome logo ---------- */
+
+.blisk-logo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.blisk-logo h1 {
+  margin: 0;
+  font-family: 'Cinzel', 'Trajan Pro', 'Copperplate', 'Georgia', serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 9vw, 5rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-style: italic;
+  transform: skewX(-6deg);
+
+  /* Chrome/steel gradient fill */
+  background: linear-gradient(
+    180deg,
+    var(--chrome-light) 0%,
+    var(--chrome-mid) 30%,
+    var(--chrome-dark) 55%,
+    var(--chrome-light) 70%,
+    var(--chrome-mid) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* Beveled edge + blue rim glow, stacked shadows for depth */
+  -webkit-text-stroke: 2px var(--chrome-shadow);
+  filter:
+    drop-shadow(0 0 2px var(--electric-blue-bright))
+    drop-shadow(0 0 10px var(--electric-blue))
+    drop-shadow(0 4px 0 var(--chrome-shadow))
+    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.8));
+}
+
+/* Jagged spark accents flanking the letters, like the shard tails in the art */
+.blisk-logo .spark {
+  position: absolute;
+  width: 18px;
+  height: 60px;
+  background: linear-gradient(180deg, var(--chrome-light), var(--electric-blue-deep));
+  clip-path: polygon(50% 0%, 100% 35%, 65% 40%, 100% 100%, 0% 60%, 35% 55%, 0% 40%);
+  filter: drop-shadow(0 0 6px var(--electric-blue));
+}
+
+.blisk-logo .spark--left {
+  left: 8%;
+  top: 20%;
+  transform: rotate(-14deg);
+}
+
+.blisk-logo .spark--right {
+  right: 8%;
+  bottom: 15%;
+  transform: rotate(160deg);
+}
+</style>
+</head>
+<body>
+
+  <div class="ps4-faceplate">
+    <div class="lightning-layer"></div>
+    <div class="blisk-logo">
+      <span class="spark spark--left"></span>
+      <h1>Blisk</h1>
+      <span class="spark spark--right"></span>
+    </div>
+  </div>
+
+</body>
+</html>
